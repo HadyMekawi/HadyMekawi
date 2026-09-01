@@ -6,13 +6,13 @@ Cairo, Egypt. I teach embedded C at ICT Hub Egypt and design the curriculum ther
 
 ### What I work on
 
-**Perception on constrained hardware.** My graduation project is a hexapod robot running a ROS pipeline: stereo capture from an OAK-D SR, YOLOv8 detection, depth estimation, object selection with obstacle checking, and a coordinate transform into the robot frame. The interesting problem was not the model. It was that perception and actuation have incompatible timing requirements, so the system is split across a Raspberry Pi running Linux and an Arduino Mega running bare firmware, with a serial protocol and a watchdog between them. Most of the debugging happened at that boundary.
+**Perception on constrained hardware.** My graduation project is a hexapod robot running a ROS pipeline: stereo capture from an OAK-D SR, YOLO detection, depth estimation, obstacle mapping, and a planner that drives the gait. It also scans a room before it walks, rotating in 45-degree steps and stitching eight frames into one panorama so every obstacle is labelled with its bearing before the first step. The interesting problem was not the model. It was that perception and actuation have incompatible timing requirements, so the system is split across a Raspberry Pi running Linux and an Arduino Mega running bare firmware, with a serial protocol, a heartbeat and a watchdog between them. Most of the debugging happened at that boundary.
 
 **How fields validate themselves.** I read a lot of papers and I keep coming back to one question: when a research community reports progress, what is it actually measuring? I have written two systematic reviews that try to answer that with numbers instead of impressions.
 
 ### Selected work
 
-**[hexapod-perception](https://github.com/HadyMekawi/hexapod-perception)** - Vision pipeline on edge hardware. ROS, YOLOv8, DepthAI, Raspberry Pi, Arduino.
+**[hexapod-perception](https://github.com/HadyMekawi/hexapod-perception)** - Vision, room scanning and gait planning on edge hardware. ROS, YOLO, DepthAI, Raspberry Pi, Arduino.
 
 **[interceptor-guidance-gap-analysis](https://github.com/HadyMekawi/interceptor-guidance-gap-analysis)** - 57 papers read in full text, scored against 13 dimensions of engineering realism. None report hardware-in-the-loop validation, 4% run six-degree-of-freedom simulation, and 5% include autopilot dynamics inside their stability proofs.
 
